@@ -259,14 +259,16 @@ function buildForecastSeries(seed: string, days: number, base: number, amp: numb
   return out;
 }
 
-export const CROPS: Crop[] = [
-  { name: "Tomato", id: "tomato", currentPrice: 28, unit: "kg", change7d: 6.4, demandTrend: "rising", history: [], forecast: [] },
-  { name: "Rice", id: "rice", currentPrice: 32, unit: "kg", change7d: 1.1, demandTrend: "stable", history: [], forecast: [] },
-  { name: "Chilli", id: "chilli", currentPrice: 140, unit: "kg", change7d: -3.2, demandTrend: "falling", history: [], forecast: [] },
-  { name: "Cotton", id: "cotton", currentPrice: 62, unit: "kg", change7d: 2.8, demandTrend: "rising", history: [], forecast: [] },
-  { name: "Maize", id: "maize", currentPrice: 22, unit: "kg", change7d: 0.4, demandTrend: "stable", history: [], forecast: [] },
-  { name: "Groundnut", id: "groundnut", currentPrice: 78, unit: "kg", change7d: -1.5, demandTrend: "falling", history: [], forecast: [] },
-].map((c) => {
+const CROP_SEEDS: Array<Pick<Crop, "name" | "id" | "currentPrice" | "unit" | "change7d" | "demandTrend">> = [
+  { name: "Tomato", id: "tomato", currentPrice: 28, unit: "kg", change7d: 6.4, demandTrend: "rising" },
+  { name: "Rice", id: "rice", currentPrice: 32, unit: "kg", change7d: 1.1, demandTrend: "stable" },
+  { name: "Chilli", id: "chilli", currentPrice: 140, unit: "kg", change7d: -3.2, demandTrend: "falling" },
+  { name: "Cotton", id: "cotton", currentPrice: 62, unit: "kg", change7d: 2.8, demandTrend: "rising" },
+  { name: "Maize", id: "maize", currentPrice: 22, unit: "kg", change7d: 0.4, demandTrend: "stable" },
+  { name: "Groundnut", id: "groundnut", currentPrice: 78, unit: "kg", change7d: -1.5, demandTrend: "falling" },
+];
+
+export const CROPS: Crop[] = CROP_SEEDS.map((c) => {
   const hist = buildCropSeries(c.id + "-hist", 21, c.currentPrice * 0.94, c.currentPrice * 0.03, c.change7d > 0 ? 0.15 : -0.1);
   const fc = buildForecastSeries(c.id + "-fc", 10, c.currentPrice, c.currentPrice * 0.025, c.change7d > 0 ? 0.2 : -0.15);
   return {

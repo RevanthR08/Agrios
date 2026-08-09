@@ -45,7 +45,7 @@ export function TrendArea({
           domain={domain ?? ["auto", "auto"]}
         />
         <Tooltip
-          formatter={(value: number) => [`${value}${unit}`, ""]}
+          formatter={(value) => [`${value}${unit}`, ""]}
           labelFormatter={(d) => formatDate(String(d))}
           contentStyle={{
             borderRadius: 10,

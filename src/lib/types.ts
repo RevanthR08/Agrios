@@ -60,7 +60,6 @@ export interface MarketPricePoint {
 export interface Crop {
   id: string;
   name: string;
-  icon: string;
   currentPrice: number;
   unit: string;
   change7d: number;

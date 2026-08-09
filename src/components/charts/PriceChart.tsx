@@ -21,7 +21,7 @@ export function PriceChart({ history, forecast }: { history: MarketPricePoint[];
         <XAxis dataKey="date" tickFormatter={(d) => formatDate(d)} tick={{ fontSize: 10.5, fill: "var(--ink-muted)" }} axisLine={{ stroke: "#c3c2b7" }} tickLine={false} minTickGap={24} />
         <YAxis tick={{ fontSize: 10.5, fill: "var(--ink-muted)" }} axisLine={false} tickLine={false} width={34} domain={["auto", "auto"]} />
         <Tooltip
-          formatter={(value: number, name: string) => [`₹${value}`, name === "actual" ? "Actual price" : "Predicted price"]}
+          formatter={(value, name) => [`₹${value}`, name === "actual" ? "Actual price" : "Predicted price"]}
           labelFormatter={(d) => formatDate(String(d))}
           contentStyle={{ borderRadius: 10, border: "1px solid rgba(11,11,11,0.10)", fontSize: 12, boxShadow: "0 4px 16px rgba(16,35,26,0.12)" }}
         />
