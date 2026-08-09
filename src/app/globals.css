@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: #f7f8f5;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2f4ee;
+
+  /* Ink */
+  --ink-primary: #10231a;
+  --ink-secondary: #52604f;
+  --ink-muted: #8a9285;
+  --ink-inverse: #ffffff;
+
+  /* Borders */
+  --border-hairline: rgba(16, 35, 26, 0.09);
+  --border-strong: rgba(16, 35, 26, 0.16);
+
+  /* Brand green (AGRIOS identity) */
+  --brand-50: #eef8ee;
+  --brand-100: #d8f0d8;
+  --brand-200: #b1e2b3;
+  --brand-300: #83cd88;
+  --brand-400: #57b562;
+  --brand-500: #2f9c45;
+  --brand-600: #1f8038;
+  --brand-700: #18652f;
+  --brand-800: #144f27;
+  --brand-900: #0f3d20;
+
+  /* Accent (earth/amber, sparingly) */
+  --accent-500: #d98a2b;
+
+  /* Status (fixed, never themed) */
+  --status-good: #0ca30c;
+  --status-good-bg: #eaf7ea;
+  --status-warning: #b5790f;
+  --status-warning-bg: #fdf3e0;
+  --status-serious: #c1552f;
+  --status-serious-bg: #fbeae2;
+  --status-critical: #d03b3b;
+  --status-critical-bg: #fbe9e9;
+
+  /* Sequential (blue) */
+  --seq-100: #cde2fb;
+  --seq-400: #3987e5;
+  --seq-700: #0d366b;
+
+  /* Categorical (from validated default) */
+  --cat-1: #2a78d6; /* blue */
+  --cat-2: #eb6834; /* orange */
+  --cat-3: #1baf7a; /* aqua */
+  --cat-4: #eda100; /* yellow */
+  --cat-5: #4a3aa7; /* violet */
+  --cat-6: #008300; /* green */
+
+  --shadow-sm: 0 1px 2px rgba(16, 35, 26, 0.06);
+  --shadow-md: 0 4px 16px rgba(16, 35, 26, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 35, 26, 0.10);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  border-color: var(--border-hairline);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: var(--brand-200);
+  color: var(--brand-900);
+}
+
+/* Subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.live-dot {
+  position: relative;
+}
+.live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-sunken) 25%, #e7ebe0 37%, var(--surface-sunken) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.5s ease both;
+}
